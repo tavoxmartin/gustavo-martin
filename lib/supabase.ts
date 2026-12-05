@@ -27,6 +27,9 @@ export type Article = {
   cover_image: string | null;
   // Photographer shown as "Foto: …" under the cover. Null/empty hides the caption.
   cover_image_credit: string | null;
+  // CSS object-position for cropped covers on the home (e.g. "center 30%").
+  // Null/empty means "center".
+  cover_position: string | null;
   date: string;
   slug: string;
   category: ArticleCategory;

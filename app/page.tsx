@@ -173,6 +173,18 @@ export default async function Home() {
               </span>
             </div>
 
+            {latestIssue.cover_image?.trim() && (
+              // Decorative: the headline below already names the article, so
+              // an alt would just repeat it.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={latestIssue.cover_image.trim()}
+                alt=""
+                style={{ objectPosition: latestIssue.cover_position || "center" }}
+                className="mt-[26px] h-[200px] w-full rounded-[20px] object-cover outline outline-[var(--color-border)] -outline-offset-1 sm:h-[300px]"
+              />
+            )}
+
             <span className="font-label mt-[26px] block text-[11px] tracking-[2px] whitespace-nowrap text-[var(--color-muted)]">
               {latestIssue.category.toUpperCase()}
             </span>
@@ -229,6 +241,7 @@ export default async function Home() {
                         <img
                           src={issue.cover_image.trim()}
                           alt=""
+                          style={{ objectPosition: issue.cover_position || "center" }}
                           className="h-[64px] w-[84px] shrink-0 rounded-[10px] object-cover outline outline-[var(--color-border)] -outline-offset-1"
                         />
                       )}

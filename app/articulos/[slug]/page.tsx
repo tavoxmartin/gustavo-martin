@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { CoverImage } from "@/app/components/CoverImage";
 
 function formatIssueDate(dateStr: string) {
   return new Intl.DateTimeFormat("es", {
@@ -107,15 +108,7 @@ export default async function ArticlePage({
 
         {coverImage && (
           <figure className="mt-9 w-full max-w-[800px]">
-            {/* Decorative: the headline above carries the meaning and the
-                caption credits the photographer, so an alt would only
-                repeat one of them. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={coverImage}
-              alt=""
-              className="max-h-[260px] w-full rounded-[20px] object-cover outline outline-[var(--color-border)] -outline-offset-1 sm:max-h-[420px]"
-            />
+            <CoverImage src={coverImage} />
             {coverImageCredit && (
               <figcaption className="font-label mt-3 text-[11px] tracking-[1px] text-[var(--color-muted)]">
                 Foto: {coverImageCredit}
